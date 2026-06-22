@@ -1,0 +1,2414 @@
+[
+  {
+    "State": "Odisha",
+    "District": "Sundergarh",
+    "Organization": "JanaVikas FPC Ltd",
+    "Shapefile_District": "Sundargarh"
+  },
+  {
+    "State": "Odisha",
+    "District": "Mayurbhanj",
+    "Organization": "Sambandh Mayurbhanj",
+    "Shapefile_District": "Mayurbhanj"
+  },
+  {
+    "State": "Odisha",
+    "District": "Kandhamal",
+    "Organization": "Swati Kandamal",
+    "Shapefile_District": "Kandhamal"
+  },
+  {
+    "State": "Odisha",
+    "District": "Koraput",
+    "Organization": "Pragathi Koraput",
+    "Shapefile_District": "Koraput"
+  },
+  {
+    "State": "Odisha",
+    "District": "Gajapati",
+    "Organization": "SACAL Gajapathi",
+    "Shapefile_District": "Gajapati"
+  },
+  {
+    "State": "Odisha",
+    "District": "Nayagarh",
+    "Organization": "Nirman ",
+    "Shapefile_District": "Nayagarh"
+  },
+  {
+    "State": "Chhattisgarh",
+    "District": "Baluda Bazar",
+    "Organization": "Kalpa samaj",
+    "Shapefile_District": "Baloda Bazar"
+  },
+  {
+    "State": "Bihar",
+    "District": "Dalsingh sarai",
+    "Organization": "Regenerative Bihar Green Vashudha Foundation",
+    "Shapefile_District": "Samastipur"
+  },
+  {
+    "State": "Bihar",
+    "District": "Morwa",
+    "Organization": "Regenerative Bihar Green Vashudha Foundation",
+    "Shapefile_District": "Samastipur"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Banda",
+    "Organization": "Jaivik Gram trust",
+    "Shapefile_District": "Banda"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Jhansi",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Jhansi"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Lalitpur",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Lalitpur"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Jalaun",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Jalaun"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Hamirpur",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Hamirpur"
+  },
+  {
+    "State": "Uttar Pradesh",
+    "District": "Etah",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Etah"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Panna",
+    "Organization": "PSI",
+    "Shapefile_District": "Panna"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Panna",
+    "Organization": "Samarthan",
+    "Shapefile_District": "Panna"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Damoh",
+    "Organization": "Manav jivan Vikas Samiti",
+    "Shapefile_District": "Damoh"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Satna",
+    "Organization": "SRIJAN",
+    "Shapefile_District": "Satna"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Panna",
+    "Organization": "SRIJAN",
+    "Shapefile_District": "Panna"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Shivpuri",
+    "Organization": "SRIJAN",
+    "Shapefile_District": "Shivpuri"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Damoh",
+    "Organization": "SRIJAN",
+    "Shapefile_District": "Damoh"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Tikamgarh",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Tikamgarh"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Chhatarpur",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Chhatarpur"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Niwari",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Niwari"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Chhidwara",
+    "Organization": "Parmarth",
+    "Shapefile_District": "Chhindwara"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Chhatarpur",
+    "Organization": "Arunoday Sansthan",
+    "Shapefile_District": "Chhatarpur"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Mahoba",
+    "Organization": "Arunoday Sansthan",
+    "Shapefile_District": "Mahoba"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Damoh",
+    "Organization": "Manav Jeevan Vikas Samiti (MJVS)",
+    "Shapefile_District": "Damoh"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Katni",
+    "Organization": "Manav Jeevan Vikas Samiti (MJVS)",
+    "Shapefile_District": "Katni"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Bijauri",
+    "Organization": "Darshana Mahila Kishan Samity (DMKS)",
+    "Shapefile_District": "Anuppur"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Rajnagar",
+    "Organization": "Darshana Mahila Kishan Samity (DMKS)",
+    "Shapefile_District": "Rajgarh"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Chitrakoot",
+    "Organization": "ABSSS (Akhil Bharatiya Samaj Sewa Sansthan)",
+    "Shapefile_District": "Chitrakoot"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Banda",
+    "Organization": "ABSSS (Akhil Bharatiya Samaj Sewa Sansthan)",
+    "Shapefile_District": "Mandla"
+  },
+  {
+    "State": "Madhya Pradesh",
+    "District": "Dewas",
+    "Organization": "Samaj Pragati Sahayog",
+    "Shapefile_District": "Dewas"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "West simbhum",
+    "Organization": "Kalamandir CCAF",
+    "Shapefile_District": "Pashchimi Singhbhum"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Deoghar",
+    "Organization": "Pravah",
+    "Shapefile_District": "Deoghar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Giridih",
+    "Organization": "Abhivyakti foundation",
+    "Shapefile_District": "Giridih"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Deoghar",
+    "Organization": "Abhivyakti foundation",
+    "Shapefile_District": "Deoghar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Godda",
+    "Organization": "Abhivyakti foundation",
+    "Shapefile_District": "Godda"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "West Singhbhum",
+    "Organization": "WASSAN",
+    "Shapefile_District": "Pashchimi Singhbhum"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Latehar",
+    "Organization": "Multi Atrs Association",
+    "Shapefile_District": "Latehar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Palamu",
+    "Organization": "Multi Atrs Association",
+    "Shapefile_District": "Palamu"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Gumla",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Gumla"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Khunti",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Khunti"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Lohardaga",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Lohardaga"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "West Singhbhum",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Pashchimi Singhbhum"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Godda",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Godda"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Dumka",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Dumka"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Simdega",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Simdega"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Bokaro",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Bokaro"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Chatra",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Chatra"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Koderma",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Kodarma"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Ranchi",
+    "Organization": "PRADAN",
+    "Shapefile_District": "Ranchi"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Khunti",
+    "Organization": "Phia",
+    "Shapefile_District": "Khunti"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Gumla",
+    "Organization": "Phia",
+    "Shapefile_District": "Gumla"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Simdega",
+    "Organization": "Phia",
+    "Shapefile_District": "Simdega"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Gamharia",
+    "Organization": "Meghraj Welfare Foundation",
+    "Shapefile_District": "Saraikela-kharsawan"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Jamshedpur",
+    "Organization": "Meghraj Welfare Foundation",
+    "Shapefile_District": "Purbi Singhbhum "
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Palamu",
+    "Organization": "Vikas Sahayog Kendra",
+    "Shapefile_District": "Palamu"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Latehar",
+    "Organization": "Vikas Sahayog Kendra",
+    "Shapefile_District": "Latehar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Garhwa",
+    "Organization": "Vikas Sahayog Kendra",
+    "Shapefile_District": "Garhwa"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Dumka",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Dumka"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Deoghar",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Deoghar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Jamtara",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Jamtara"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Pakur",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Pakur"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Sahibganj",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Sahibganj"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Godda",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Godda"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Bokaro",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Bokaro"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Chatra",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Chatra"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Dhanbad",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Dhanbad"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Giridih",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Giridih"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Gumla",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Gumla"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Latehar",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Latehar"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "Ranchi",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Ranchi"
+  },
+  {
+    "State": "Jharkhand",
+    "District": "West Singhbhum",
+    "Organization": "SwitchON",
+    "Shapefile_District": "Pashchimi Singhbhum"
+  },
+  {
+    "State": "West Bengal",
+    "District": "South 24 Parganas",
+    "Organization": "Paribesh Unnoyon Parishad",
+    "Shapefile_District": "South Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Purulia",
+    "Organization": "Switch On",
+    "Shapefile_District": "Puruliya"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Bankura",
+    "Organization": "Switch On",
+    "Shapefile_District": "Bankura"
+  },
+  {
+    "State": "West Bengal",
+    "District": "South 24 Parganas",
+    "Organization": "Paschim Sridharkati Janakalyan Sangha (PSJS)",
+    "Shapefile_District": "South Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "South 24 Parganas",
+    "Organization": "Society for Durbachati Social Action & Transformation",
+    "Shapefile_District": "South Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Darjeeling",
+    "Organization": "PRASARI",
+    "Shapefile_District": "Darjiling"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Kalimpong",
+    "Organization": "PRASARI",
+    "Shapefile_District": "Kalimpong"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Jalpaiguri",
+    "Organization": "PRASARI",
+    "Shapefile_District": "Jalpaiguri"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Alipurduar",
+    "Organization": "PRASARI",
+    "Shapefile_District": "Alipurduar"
+  },
+  {
+    "State": "West Bengal",
+    "District": "North 24 Parganas",
+    "Organization": "PRASARI",
+    "Shapefile_District": "North Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Purulia",
+    "Organization": "PRASARI",
+    "Shapefile_District": "Puruliya"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Bankura",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Bankura"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Birbhum",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Birbhum"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Purulia",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Puruliya"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Paschim Medinipur",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Purba Medinipur"
+  },
+  {
+    "State": "West Bengal",
+    "District": "North 24 Parganas",
+    "Organization": "DRCSC",
+    "Shapefile_District": "North Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "South 24 Parganas",
+    "Organization": "DRCSC",
+    "Shapefile_District": "South Twenty Four Pargan*"
+  },
+  {
+    "State": "West Bengal",
+    "District": "East Medinipur",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Purba Medinipur"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Murshidabad",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Murshidabad"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Howrah",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Howrah"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Jalpaiguri",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Jalpaiguri"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Alipurduar",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Alipurduar"
+  },
+  {
+    "State": "West Bengal",
+    "District": "Kolkata",
+    "Organization": "DRCSC",
+    "Shapefile_District": "Kolkata"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Society for Rural Development and Action",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Karsog FPC",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "RTDC",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Ganga gram Sangathan, Mohunag",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "JAY MALHAR BAHUUDESHIY GRAM VIKAS PRATISTHAN KUSLAMB",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Sahyadri Bahuuddeshiy Senabhavi sansthan kotharui",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Sanjivani Mahila Mandal",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Matrahat Mahila Mandal",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Karlog Yuvak Mandal",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Baishnabi Bio Group",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Muskan Mahila Gram Sangathan",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "Jaban Mahila Mandal",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Chamba",
+    "Organization": "Jaban Mahila Mandal",
+    "Shapefile_District": "Chamba"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Shimla",
+    "Organization": "CORD",
+    "Shapefile_District": "Shimla"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Mandi",
+    "Organization": "CORD",
+    "Shapefile_District": "Mandi"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Kangra",
+    "Organization": "CORD",
+    "Shapefile_District": "Kangra"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Bilaspur",
+    "Organization": "CORD",
+    "Shapefile_District": "Bilaspur"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Hamirpur",
+    "Organization": "CORD",
+    "Shapefile_District": "Hamirpur"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Kullu",
+    "Organization": "CORD",
+    "Shapefile_District": "Kullu"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Solan",
+    "Organization": "CORD",
+    "Shapefile_District": "Solan"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Chamba",
+    "Organization": "Pahad Trust",
+    "Shapefile_District": "Chamba"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Kangra",
+    "Organization": "Pahad Trust",
+    "Shapefile_District": "Kangra"
+  },
+  {
+    "State": "Himachal Pradesh",
+    "District": "Dharamshala",
+    "Organization": "Pahad Trust",
+    "Shapefile_District": "Kangar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Organization": "Yuva Rural Association",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nashik",
+    "Organization": "Pragati Abhiyan",
+    "Shapefile_District": "Nashik"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Organization": "FEED",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Maharashtra knowledge Corporation Limited Foundation",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Bhandara",
+    "Organization": "Gramin Yuva Pragatik Mandal",
+    "Shapefile_District": "Bhandara"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Bioconcepts Pune",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ahmednagar",
+    "Organization": "Lokpanchayat",
+    "Shapefile_District": "Ahmadnagar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Sambhajinagar",
+    "Organization": "Lokparyay",
+    "Shapefile_District": "Jalna"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Hingoli",
+    "Organization": "Ugam Gramin Vikas Sanstha",
+    "Shapefile_District": "Hingoli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "Sanskruti Sanvardhan Mandal",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Yashvantrao Chavan Pratishthan",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Yavatmal",
+    "Organization": "Srujan",
+    "Shapefile_District": "Yavatmal"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "Srujan",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Wardha",
+    "Organization": "Dharamitra",
+    "Shapefile_District": "Wardha"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "Amhi Amchya Arogyasathi",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "Shrushti",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Amravati",
+    "Organization": "IGSSS",
+    "Shapefile_District": "Amravati"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Wardha",
+    "Organization": "IGSSS",
+    "Shapefile_District": "Wardha"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Yavatmal",
+    "Organization": "IGSSS",
+    "Shapefile_District": "Yavatmal"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "IGSSS",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Organization": "IGSSS",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Organization": "Centre For Peoples Collective",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Wardha",
+    "Organization": "Gaulau Govansh Sanvardhan Trust",
+    "Shapefile_District": "Wardha"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Melghat Amravati",
+    "Organization": "SPS",
+    "Shapefile_District": "Amravati"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Agro zee organics",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Yavatmal",
+    "Organization": "Gramin Samaya Mukti Trust",
+    "Shapefile_District": "Yavatmal"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "BAIF",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Aurangabad",
+    "Organization": "Disha Samajvikas Sanshta",
+    "Shapefile_District": "Aurangabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nashik",
+    "Organization": "Disha Samajvikas Sanshta",
+    "Shapefile_District": "Nashik"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Sambhajinagar",
+    "Organization": "Center for Agriculture and rural Development (CARD)",
+    "Shapefile_District": "Jalna"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Jalna",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Jalna"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Aurangabad",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Aurangabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Beed",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Bid"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Satara",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Satara"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Thane",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Thane"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ratnagiri",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Ratnagiri"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Washim",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Washim"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Parbhani",
+    "Organization": "Dnynjyoti Gramin Vikas Mandal",
+    "Shapefile_District": "Parbhani"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ratnagiri",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Ratnagiri"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Sindhudurg",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Sindhudurg"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Raigad",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Raigarh"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Thane",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Thane"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Palghar",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Palghar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Buldhana",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Buldana"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Amravati",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Amravati"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Satara",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Satara"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Solapur",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Solapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Aurangabad",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Aurangabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ahmednagar",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Ahmadnagar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Thane",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Thane"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Raigad",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Raigarh"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Latur",
+    "Organization": "Jay Malhar",
+    "Shapefile_District": "Latur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Vidarbha",
+    "Organization": "Dilasa Samajik Sansthan",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Marathwada",
+    "Organization": "Dilasa Samajik Sansthan",
+    "Shapefile_District": "Aurangabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "North Maharashtra",
+    "Organization": "Dilasa Samajik Sansthan",
+    "Shapefile_District": "Dhule"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Kolhapur",
+    "Organization": "Savitrichya Leki Mahila Vikas Sansta",
+    "Shapefile_District": "Kolhapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Organization": "Ashirwad Foundation, Nagpur",
+    "Shapefile_District": "Nagpur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nashik",
+    "Organization": "Nehru Yuva Mandal",
+    "Shapefile_District": "Nashik"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "Gram Aarogya Ghati",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Dule",
+    "Organization": "Prabhat Vikas Munch",
+    "Shapefile_District": "Dhule"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "Antra",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Solapur",
+    "Organization": "Ambedkar Sheti Vikas va Sanshodhan sanstha",
+    "Shapefile_District": "Solapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Amravati",
+    "Organization": "Sarita",
+    "Shapefile_District": "Amravati"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Latur",
+    "Organization": "Bahu sewabhavi mandal",
+    "Shapefile_District": "Latur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Tuljapur",
+    "Organization": "Lokprabhodhan",
+    "Shapefile_District": "Latur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Hingoli",
+    "Organization": "Abhijit Bahu-Uddeshiya Sanstha, Hingoli/Parbhani",
+    "Shapefile_District": "Hingoli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "SSMKVK Sagroli, Nanded",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Yavatmal",
+    "Organization": "Parivartan Foundation",
+    "Shapefile_District": "Yavatmal"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Akola",
+    "Organization": "Vikas Sahayog Pratisthan",
+    "Shapefile_District": "Akola"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Beed",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Bid"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Latur",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Latur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Osmanabad",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Osmanabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Parbhani",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Parbhani"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ahmednagar",
+    "Organization": "Yuva Gram Vikas Mandal",
+    "Shapefile_District": "Ahmadnagar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Wardha",
+    "Organization": "SwarajMitra",
+    "Shapefile_District": "Wardha"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Solapur",
+    "Organization": "Navjeevan Gramvikas Pratisthan",
+    "Shapefile_District": "Solapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nashik",
+    "Organization": "Kalsubai millets FPC",
+    "Shapefile_District": "Nashik"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "REWARDS MULTIPURPOSE SOCIETY",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Latur",
+    "Organization": "Manav Sewa Sanstha",
+    "Shapefile_District": "Latur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Beed",
+    "Organization": "Manav Sewa Sanstha",
+    "Shapefile_District": "Bid"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Nanded",
+    "Organization": "Manav Sewa Sanstha",
+    "Shapefile_District": "Nanded"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Dharashiv",
+    "Organization": "Manav Sewa Sanstha",
+    "Shapefile_District": "Osmanabad"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Akola",
+    "Organization": "Snehajit Pratishthan",
+    "Shapefile_District": "Akola"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Gadchiroli",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Gadchiroli"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Raigad",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Raigarh"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Palghar",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Palghar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Kolhapur",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Kolhapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pandharpur (Solapur District)",
+    "Organization": "MKCL Knowledge Foundation",
+    "Shapefile_District": "Solapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Pune",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Pune"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Satara",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Satara"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Beed",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Bid"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Palghar",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Palghar"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Kolhapur",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Kolhapur"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Raigad",
+    "Organization": "ACWADAM",
+    "Shapefile_District": "Raigarh"
+  },
+  {
+    "State": "Maharashtra",
+    "District": "Ahmednagar",
+    "Organization": "Lok Panchayat",
+    "Shapefile_District": "Ahmadnagar"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bhilwara",
+    "Organization": "FES",
+    "Shapefile_District": "Bhilwara"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Ajmer",
+    "Organization": "FES",
+    "Shapefile_District": "Ajmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaipur",
+    "Organization": "FES",
+    "Shapefile_District": "Jaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pali",
+    "Organization": "FES",
+    "Shapefile_District": "Pali"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Udaipur",
+    "Organization": "FES",
+    "Shapefile_District": "Udaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pratapgarh",
+    "Organization": "FES",
+    "Shapefile_District": "Pratapgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Chittorgarh",
+    "Organization": "FES",
+    "Shapefile_District": "Chittaurgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Rajsamand",
+    "Organization": "FES",
+    "Shapefile_District": "Rajsamand"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bikaner",
+    "Organization": "Desert Resource Centre",
+    "Shapefile_District": "Bikaner"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Banswara",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Banswara"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Kushalgarh",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Banswara"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Dungarpur",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Dungarpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pratapgarh",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Pratapgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Udaipur",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Udaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Chittorgarh",
+    "Organization": "Vaagdhara",
+    "Shapefile_District": "Chittaurgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bikaner",
+    "Organization": "Urmul Seemant",
+    "Shapefile_District": "Bikaner"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jodhpur",
+    "Organization": "Urmul Seemant",
+    "Shapefile_District": "Jodhpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Phalodi",
+    "Organization": "Urmul Seemant",
+    "Shapefile_District": "Pali"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaisalmer",
+    "Organization": "Urmul Seemant",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Udaipur",
+    "Organization": "Seva Mandir",
+    "Shapefile_District": "Udaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Rajsamand",
+    "Organization": "Seva Mandir",
+    "Shapefile_District": "Rajsamand"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Salumber",
+    "Organization": "Seva Mandir",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Sirohi",
+    "Organization": "Seva Mandir",
+    "Shapefile_District": "Sirohi"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Chittorgarh",
+    "Organization": "Seva Mandir",
+    "Shapefile_District": "Chittaurgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jodhpur",
+    "Organization": "Gravis",
+    "Shapefile_District": "Jodhpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaisalmer",
+    "Organization": "Gravis",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Barmer",
+    "Organization": "Gravis",
+    "Shapefile_District": "Barmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Nagaur",
+    "Organization": "Gravis",
+    "Shapefile_District": "Nagaur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bikaner",
+    "Organization": "Gravis",
+    "Shapefile_District": "Bikaner"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaipur",
+    "Organization": "Gravis",
+    "Shapefile_District": "Jaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pali",
+    "Organization": "Gravis",
+    "Shapefile_District": "Pali"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Udaipur",
+    "Organization": "Unnati",
+    "Shapefile_District": "Udaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Rajsamand",
+    "Organization": "Unnati",
+    "Shapefile_District": "Rajsamand"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Banswara",
+    "Organization": "Unnati",
+    "Shapefile_District": "Banswara"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Chittorgarh",
+    "Organization": "Unnati",
+    "Shapefile_District": "Chittaurgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pratapgarh",
+    "Organization": "Unnati",
+    "Shapefile_District": "Pratapgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jodhpur",
+    "Organization": "Unnati",
+    "Shapefile_District": "Jodhpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Barmer",
+    "Organization": "Unnati",
+    "Shapefile_District": "Barmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaisalmer",
+    "Organization": "Unnati",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Ajmer",
+    "Organization": "Manjari",
+    "Shapefile_District": "Ajmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Baran",
+    "Organization": "Manjari",
+    "Shapefile_District": "Baran"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Barmer",
+    "Organization": "Manjari",
+    "Shapefile_District": "Barmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bhilwara",
+    "Organization": "Manjari",
+    "Shapefile_District": "Bhilwara"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bundi",
+    "Organization": "Manjari",
+    "Shapefile_District": "Bundi"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Chittorgarh",
+    "Organization": "Manjari",
+    "Shapefile_District": "Chittaurgarh"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Dholpur",
+    "Organization": "Manjari",
+    "Shapefile_District": "Dhaulpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaipur",
+    "Organization": "Manjari",
+    "Shapefile_District": "Jaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaisalmer",
+    "Organization": "Manjari",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Karauli",
+    "Organization": "Manjari",
+    "Shapefile_District": "Karauli"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Kota",
+    "Organization": "Manjari",
+    "Shapefile_District": "Kota"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Rajsamand",
+    "Organization": "Manjari",
+    "Shapefile_District": "Rajsamand"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Udaipur",
+    "Organization": "Manjari",
+    "Shapefile_District": "Udaipur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Bikaner",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Bikaner"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jaisalmer",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Jaisalmer"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Jodhpur",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Jodhpur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Nagaur",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Nagaur"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Alwar",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Alwar"
+  },
+  {
+    "State": "Rajasthan",
+    "District": "Pali",
+    "Organization": "Centre for Pastoralism",
+    "Shapefile_District": "Pali"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Kachchh",
+    "Organization": "Satvik",
+    "Shapefile_District": "Kachchh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Patan",
+    "Organization": "Satvik",
+    "Shapefile_District": "Patan"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Banaskantha",
+    "Organization": "Satvik",
+    "Shapefile_District": "Banas Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Jamnagar",
+    "Organization": "Satvik",
+    "Shapefile_District": "Jamnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Devbhum Dwarka",
+    "Organization": "Satvik",
+    "Shapefile_District": "Devbhumi Dwarka"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Rajkot",
+    "Organization": "Satvik",
+    "Shapefile_District": "Rajkot"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Kachchh (Kutch)",
+    "Organization": "Sahjeevan",
+    "Shapefile_District": "Kachchh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Surendranagar",
+    "Organization": "Sahjeevan",
+    "Shapefile_District": "Surendranagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Rajkot",
+    "Organization": "Sahjeevan",
+    "Shapefile_District": "Rajkot"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Ahmedabad",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Ahmadabad"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Amreli",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Amreli"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Aravali",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Aravalli"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Banaskantha",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Banas Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Bhavnagar",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Bhavnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Kutch",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Kachchh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Mahisagar",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Mahisagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Narmada",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Narmada"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Navsari",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Navsari"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Patan",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Patan"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Sabarkantha",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Sabar Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Surendranagar",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Surendranagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Tapi",
+    "Organization": "WGWLO",
+    "Shapefile_District": "Tapi"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Surendranagar",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Surendranagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Bharuch",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Bharuch"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Junagadh",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Junagadh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "The Dangs",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "The Dangs"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Tapi",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Tapi"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Devbhumi Dwarka",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Devbhumi Dwarka"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Narmada",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Narmada"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Surat",
+    "Organization": "AKRSPI",
+    "Shapefile_District": "Surat"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Mahisagar",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Mahisagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Panchmahals",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Panch Mahals"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Dahod",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Dohad"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Sabarkantha",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Sabar Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Baroda (Vadodara)",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Vadodara"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Tapi",
+    "Organization": "SARTHI",
+    "Shapefile_District": "Tapi"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Dangs",
+    "Organization": "SARTHI",
+    "Shapefile_District": "The Dangs"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Bhavnagar",
+    "Organization": "Utthan",
+    "Shapefile_District": "Bhavnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Dahod",
+    "Organization": "Utthan",
+    "Shapefile_District": "Dohad"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Mahisagar",
+    "Organization": "Utthan",
+    "Shapefile_District": "Mahisagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Amreli",
+    "Organization": "Utthan",
+    "Shapefile_District": "Amreli"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Bharuch",
+    "Organization": "Utthan",
+    "Shapefile_District": "Bharuch"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Panchmahal",
+    "Organization": "Utthan",
+    "Shapefile_District": "Panch Mahals"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Kutch (Kachchh)",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Kachchh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Patan",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Patan"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Mehsana",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Mahesana"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Navsari",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Navsari"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Banaskantha",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Banas Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Morbi",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Morbi"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Gandhinagar",
+    "Organization": "Cohesion Foundation Trust",
+    "Shapefile_District": "Gandhinagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Panchmahals",
+    "Organization": "Anandi",
+    "Shapefile_District": "Panch Mahals"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Dahod",
+    "Organization": "Anandi",
+    "Shapefile_District": "Dohad"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Morbi",
+    "Organization": "Anandi",
+    "Shapefile_District": "Morbi"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Bhavnagar",
+    "Organization": "Anandi",
+    "Shapefile_District": "Bhavnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Kachchh (Kutch)",
+    "Organization": "Satvik",
+    "Shapefile_District": "Kachchh"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Patan",
+    "Organization": "Satvik",
+    "Shapefile_District": "Patan"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Banaskantha",
+    "Organization": "Satvik",
+    "Shapefile_District": "Banas Kantha"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Jamnagar",
+    "Organization": "Satvik",
+    "Shapefile_District": "Jamnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Devbhumi",
+    "Organization": "Satvik",
+    "Shapefile_District": "Jamnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Dwarka",
+    "Organization": "Satvik",
+    "Shapefile_District": "Jamnagar"
+  },
+  {
+    "State": "Gujarat",
+    "District": "Rajkot",
+    "Organization": "Satvik",
+    "Shapefile_District": "Rajkot"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Ananthapur",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Anantapur"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Kadapa",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Y.S.R."
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Krishna",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Krishna"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Kurnool",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Kurnool"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Vizianagaram",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Vizianagaram"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Visakhapatnam",
+    "Organization": "Nirmaan",
+    "Shapefile_District": "Visakhapatnam"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Araku",
+    "Organization": "Sanjeevini Environment Protection Society (SEPS)",
+    "Shapefile_District": "Visakhapatnam"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Srikakulam",
+    "Organization": "ARTS",
+    "Shapefile_District": "Srikakulam"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Vizianagaram",
+    "Organization": "ARTS",
+    "Shapefile_District": "Vizianagaram"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Visakhapatnam",
+    "Organization": "ARTS",
+    "Shapefile_District": "Visakhapatnam"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "East Godavari",
+    "Organization": "ARTS",
+    "Shapefile_District": "East Godavari"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "West Godavari",
+    "Organization": "ARTS",
+    "Shapefile_District": "West Godavari"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Krishna",
+    "Organization": "ARTS",
+    "Shapefile_District": "Krishna"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Guntur",
+    "Organization": "ARTS",
+    "Shapefile_District": "Guntur"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Prakasam",
+    "Organization": "ARTS",
+    "Shapefile_District": "Prakasam"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Sri Potti Sriramulu (SPSR)",
+    "Organization": "ARTS",
+    "Shapefile_District": "Sri Potti Sriramulu Nell*"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Nellore",
+    "Organization": "ARTS",
+    "Shapefile_District": "Sri Potti Sriramulu Nell*"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Chittoor",
+    "Organization": "ARTS",
+    "Shapefile_District": "Chittoor"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Ananthapuramu",
+    "Organization": "ARTS",
+    "Shapefile_District": "Anantapur"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "YSR Kadapa",
+    "Organization": "ARTS",
+    "Shapefile_District": "Y.S.R."
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Kurnool",
+    "Organization": "ARTS",
+    "Shapefile_District": "Kurnool"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Sri Potti Sriramulu (SPSR)",
+    "Organization": "VRDS",
+    "Shapefile_District": "Sri Potti Sriramulu Nell*"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Nellore",
+    "Organization": "VRDS",
+    "Shapefile_District": "Sri Potti Sriramulu Nell*"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Krishna",
+    "Organization": "Gramodaya Trust",
+    "Shapefile_District": "Krishna"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Guntur",
+    "Organization": "Gramodaya Trust",
+    "Shapefile_District": "Guntur"
+  },
+  {
+    "State": "Andhra Pradesh",
+    "District": "Prakasam",
+    "Organization": "Gramodaya Trust",
+    "Shapefile_District": "Prakasam"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Urban",
+    "Organization": "IFHD (India Foundation for Humanistic Development)",
+    "Shapefile_District": "Bengaluru Rural"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Chikkamagalore",
+    "Organization": "Chinthana Foundation",
+    "Shapefile_District": "Chikkamagaluru"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Urban",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Bengaluru Rural"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Mysuru",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Mysuru"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Dakshina Kannada",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Dakshina Kannada"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Udupi",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Udupi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Kodagu",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Kodagu"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Belagavi",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Belagavi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bagalkot",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Bagalkote"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Chikkamagaluru",
+    "Organization": "Actionaid",
+    "Shapefile_District": "Chikkamagaluru"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Kalaburagi (Gulbarga)",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Kalaburagi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Chikkaballapur",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Chikkaballapura"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Dakshina Kannada (Mangalore)",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Dakshina Kannada"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Rural",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Bengaluru Rural"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Raichur",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Raichur"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Yadgir",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Yadgir"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Udupi",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Udupi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Chamarajanagara",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Chamarajanagara"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Urban",
+    "Organization": "Vrutti",
+    "Shapefile_District": "Bengaluru Urban"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Mysuru (Mysore)",
+    "Organization": "Sahaja Samrudhha",
+    "Shapefile_District": "Mysuru"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Dharwad",
+    "Organization": "Sahaja Samrudhha",
+    "Shapefile_District": "Dharwad"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Belagavi (Belgaum)",
+    "Organization": "Sahaja Samrudhha",
+    "Shapefile_District": "Belagavi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Haveri",
+    "Organization": "Sahaja Samrudhha",
+    "Shapefile_District": "Haveri"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Belagavi",
+    "Organization": "Jagruti",
+    "Shapefile_District": "Belagavi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Koppal",
+    "Organization": "Jagruti",
+    "Shapefile_District": "Koppal"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Rural",
+    "Organization": "Jana Jagruti",
+    "Shapefile_District": "Bengaluru Rural"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Kolar",
+    "Organization": "Jana Jagruti",
+    "Shapefile_District": "Kolar"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Chikkaballapur",
+    "Organization": "Jana Jagruti",
+    "Shapefile_District": "Chikkaballapura"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Urban",
+    "Organization": "Prakuthi",
+    "Shapefile_District": "Bengaluru Rural"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Ramanagara",
+    "Organization": "Prakuthi",
+    "Shapefile_District": "Ramanagara"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Koppal",
+    "Organization": "Visthar",
+    "Shapefile_District": "Koppal"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Dakshina Kannada",
+    "Organization": "MSSRF",
+    "Shapefile_District": "Dakshina Kannada"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Udupi",
+    "Organization": "MSSRF",
+    "Shapefile_District": "Udupi"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Challakere",
+    "Organization": "MSSRF",
+    "Shapefile_District": "Chitradurga"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Coorg",
+    "Organization": "MSSRF",
+    "Shapefile_District": "Kodagu"
+  },
+  {
+    "State": "Karnataka",
+    "District": "Bengaluru Urban",
+    "Organization": "MSSRF",
+    "Shapefile_District": "Bengaluru Rural"
+  }
+]

@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>RRA Network – CSO Partner Districts Map</title>
+    <meta name="description" content="Interactive map of CSO Partner Districts under the RRA Network. Explore Civil Society Organizations active across India." />
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%; width: 100%;
+            overflow: hidden;
+            background-color: #030712;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ========== MAP ========== */
+        #map {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background-color: #0b0f19;
+        }
+
+        /* ========== SIDEBAR ========== */
+        #sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 100%;
+            width: 380px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            background: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 20px 0 40px rgba(0,0,0,0.6);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar.collapsed {
+            transform: translateX(-380px);
+        }
+        @media (max-width: 768px) {
+            #sidebar { width: 100vw; transform: translateX(-100%); }
+            #sidebar.open { transform: translateX(0); }
+        }
+
+        /* ========== DESKTOP SIDEBAR COLLAPSE BUTTON ========== */
+        .toggle-sidebar-btn {
+            position: absolute;
+            top: 50%;
+            right: -24px;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 56px;
+            background: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            color: #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 6px 0 15px rgba(0,0,0,0.4);
+            transition: all 0.25s ease;
+            outline: none;
+            padding: 0;
+        }
+        .toggle-sidebar-btn:hover {
+            background: #7c3aed;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+        }
+        .toggle-sidebar-btn svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s ease;
+        }
+        #sidebar.collapsed .toggle-sidebar-btn svg {
+            transform: rotate(180deg);
+        }
+        @media (max-width: 768px) {
+            .toggle-sidebar-btn { display: none !important; }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+        /* ========== LEAFLET TOOLTIP ========== */
+        .cso-tooltip {
+            background: rgba(15,23,42,0.92) !important;
+            backdrop-filter: blur(8px) !important;
+            border: 1px solid rgba(255,255,255,0.14) !important;
+            color: #fff !important;
+            font-family: 'Inter', sans-serif !important;
+            border-radius: 8px !important;
+            padding: 8px 12px !important;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5) !important;
+            font-size: 12px !important;
+            pointer-events: none !important;
+        }
+        .cso-tooltip::before { border-top-color: rgba(15,23,42,0.92) !important; }
+
+        /* ========== CSO DOT LABEL ========== */
+        .cso-marker-label {
+            background: rgba(15,23,42,0.92) !important;
+            backdrop-filter: blur(4px) !important;
+            border: 1px solid rgba(255,255,255,0.13) !important;
+            color: #f3f4f6 !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 9px !important;
+            font-weight: 700 !important;
+            border-radius: 4px !important;
+            padding: 2px 5px !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+            white-space: nowrap;
+            pointer-events: none !important;
+        }
+        .cso-marker-label::before { display: none !important; }
+
+        /* ========== POPUP ========== */
+        .cso-map-popup .leaflet-popup-content-wrapper {
+            background: rgba(15,23,42,0.96) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255,255,255,0.14) !important;
+            color: #f3f4f6 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.6) !important;
+        }
+        .cso-map-popup .leaflet-popup-tip { background: rgba(15,23,42,0.96) !important; }
+        .cso-map-popup .leaflet-popup-close-button { color: #9ca3af !important; padding: 8px 8px 0 0 !important; }
+        .cso-map-popup .leaflet-popup-close-button:hover { color: #fff !important; background: transparent !important; }
+
+        /* ========== GLASS CARDS ========== */
+        .glass-card {
+            background: rgba(11,15,25,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            border-radius: 14px;
+        }
+
+        /* ========== STATS BOX (bottom-left) ========== */
+        #statsBox {
+            position: absolute;
+            bottom: 24px;
+            left: 400px; /* sidebar width + gap */
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            min-width: 190px;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar.collapsed ~ #statsBox {
+            left: 24px;
+        }
+        @media (max-width: 768px) { #statsBox { left: 16px; bottom: 80px; } }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .stat-item:last-child { border-bottom: none; }
+        .stat-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .stat-text { display: flex; flex-direction: column; }
+        .stat-value { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.1; }
+        .stat-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; margin-top: 1px; }
+
+        /* ========== DOWNLOAD BUTTON ========== */
+        #downloadMapBtn {
+            position: absolute;
+            top: 16px;
+            right: 170px;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #e5e7eb;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background: rgba(11,15,25,0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            transition: all 0.2s ease;
+        }
+        #downloadMapBtn:hover { background: rgba(109,40,217,0.5); border-color: rgba(139,92,246,0.5); color: #fff; }
+        #downloadMapBtn svg { width: 14px; height: 14px; }
+
+        /* ========== BASEMAP SWITCHER ========== */
+        .basemap-box {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 8px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            min-width: 140px;
+        }
+        .basemap-label {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6b7280;
+        }
+        #basemapSelect {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 6px 28px 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1f2937;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='none' stroke='%234B5563' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'></path></svg>");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        #basemapSelect:focus {
+            border-color: #7c3aed;
+        }
+
+        /* ========== LEGEND (bottom-right) ========== */
+        #mapLegend {
+            position: absolute;
+            bottom: 24px;
+            right: 16px;
+            z-index: 400;
+            padding: 14px;
+            min-width: 168px;
+        }
+
+        /* ========== SIDEBAR HEADER ========== */
+        .sidebar-header {
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(11,15,25,0.4);
+            flex-shrink: 0;
+        }
+        .brand-logo {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 16px rgba(124,58,237,0.4);
+            flex-shrink: 0;
+        }
+        .brand-logo svg { width: 18px; height: 18px; color: #fff; }
+        .brand-title { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.01em; text-transform: uppercase; }
+        .brand-subtitle { font-size: 9px; font-weight: 700; color: #8b5cf6; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+
+        /* ========== SIDEBAR CONTENT ========== */
+        .sidebar-scroll { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+        /* ========== FORM INPUTS ========== */
+        .form-input {
+            width: 100%;
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .form-input::placeholder { color: #6b7280; }
+        .form-input:focus { border-color: rgba(139,92,246,0.6); box-shadow: 0 0 0 3px rgba(139,92,246,0.12); }
+        /* Force dark background on native select dropdown options */
+        .form-input option {
+            background: #111827;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-input option:checked, .form-input option:hover {
+            background: #1e1b4b;
+            color: #a78bfa;
+        }
+        .input-icon-wrap { position: relative; }
+        .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; pointer-events: none; }
+        .input-icon + .form-input { padding-left: 36px; }
+        .select-arrow { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; pointer-events: none; }
+
+        /* ========== TABS ========== */
+        .tabs-bar { display: flex; border-bottom: 1px solid rgba(255,255,255,0.1); gap: 0; }
+        .tab-btn {
+            flex: 1; padding: 10px 0;
+            font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: #6b7280;
+            background: transparent; border: none; cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-btn.active { color: #fff; border-bottom-color: #8b5cf6; }
+        .tab-btn:hover:not(.active) { color: #d1d5db; }
+
+        /* ========== SELECTION CARD ========== */
+        #selectionCard {
+            display: none;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(139,92,246,0.2);
+            background: rgba(139,92,246,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        #selectionCard.visible { display: block; }
+        #selectionCard::before {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 80px; height: 80px;
+            background: rgba(139,92,246,0.12);
+            border-radius: 50%;
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        /* ========== ORG LIST ========== */
+        .org-item {
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .org-item:hover { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.2); }
+
+        /* ========== CHART BOX ========== */
+        .chart-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        /* ========== LOADER ========== */
+        #loader {
+            position: fixed; inset: 0;
+            background: #030712;
+            z-index: 9999;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity 0.6s ease;
+        }
+        #loader.hidden { opacity: 0; pointer-events: none; }
+        .spin-ring {
+            width: 60px; height: 60px;
+            border: 3px solid rgba(139,92,246,0.15);
+            border-top-color: #8b5cf6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .ping-ring {
+            position: absolute;
+            width: 72px; height: 72px;
+            border: 1px solid rgba(139,92,246,0.2);
+            border-radius: 50%;
+            animation: ping 1.4s ease-out infinite;
+        }
+        @keyframes ping { 0%{transform:scale(0.9);opacity:1} 100%{transform:scale(1.4);opacity:0} }
+        #progressBar {
+            width: 180px; height: 3px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 99px; overflow: hidden;
+            margin-top: 20px;
+        }
+        #progressFill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed, #a78bfa);
+            border-radius: 99px;
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        /* ========== SIDEBAR FOOTER ========== */
+        .sidebar-footer {
+            padding: 10px 16px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            background: rgba(11,15,25,0.4);
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        /* ========== MOBILE MENU ========== */
+        #mobileMenuBtn {
+            display: none;
+            position: absolute; top: 16px; left: 16px;
+            z-index: 500;
+            background: rgba(11,15,25,0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 10px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        @media (max-width: 768px) {
+            #mobileMenuBtn { display: flex; align-items: center; justify-content: center; }
+            #statsBox { left: 16px; }
+            #downloadMapBtn { right: auto; left: 72px; }
+            #basemapSwitcher { right: 16px; }
+        }
+
+        /* ========== MISC ========== */
+        .label-text { font-size: 10px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .pill { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<!-- ========== LOADER ========== -->
+<div id="loader">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+        <div class="ping-ring"></div>
+        <div class="spin-ring"></div>
+        <div style="position:absolute;width:12px;height:12px;background:#8b5cf6;border-radius:50%;box-shadow:0 0 14px #8b5cf6;"></div>
+    </div>
+    <div style="font-size:16px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:0.12em;">RRA Network</div>
+    <div style="font-size:10px;font-weight:600;color:#8b5cf6;text-transform:uppercase;letter-spacing:0.14em;margin-top:6px;">Loading CSO Partner Districts Map</div>
+    <div id="progressBar"><div id="progressFill"></div></div>
+</div>
+
+<!-- ========== SIDEBAR ========== -->
+<div id="sidebar">
+    <button id="toggleSidebarBtn" class="toggle-sidebar-btn" aria-label="Toggle Sidebar">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="sidebar-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <div class="brand-logo">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">RRA Network</div>
+                <div class="brand-subtitle">CSO Partner Districts</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="sidebar-scroll">
+
+        <!-- Filters -->
+        <div>
+            <div class="label-text">Quick Filters</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+
+                <!-- Search -->
+                <div class="input-icon-wrap">
+                    <svg class="input-icon" style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="form-input" placeholder="Search CSO, district…" />
+                </div>
+
+                <!-- State Dropdown -->
+                <div class="input-icon-wrap" style="position:relative;">
+                    <select id="stateSelect" class="form-input" style="padding-right:34px;">
+                        <option value="">All States – National View</option>
+                    </select>
+                    <svg class="select-arrow" style="width:13px;height:13px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selection Card -->
+        <div id="selectionCard">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                <div>
+                    <span class="pill" style="background:rgba(139,92,246,0.18);color:#c4b5fd;">Selected District</span>
+                    <div id="selectedDistrictName" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;line-height:1.1;">–</div>
+                    <div id="selectedDistrictState" style="font-size:11px;color:#9ca3af;margin-top:2px;">–</div>
+                </div>
+                <button id="clearSelectionBtn" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:7px;padding:5px;color:#9ca3af;cursor:pointer;transition:all 0.2s;" title="Clear selection"
+                    onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9ca3af'">
+                    <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:10px;">
+                <div class="label-text" style="margin-bottom:8px;">CSOs Active Here (<span id="selectedDistrictCsoCount">0</span>)</div>
+                <ul id="selectedDistrictOrgs" style="display:flex;flex-direction:column;gap:5px;max-height:140px;overflow-y:auto;padding-right:4px;"></ul>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div>
+            <div class="tabs-bar">
+                <button id="tabOrgsBtn" class="tab-btn active">Organizations</button>
+                <button id="tabAnalyticsBtn" class="tab-btn">Analytics</button>
+            </div>
+
+            <!-- Tab: Organizations -->
+            <div id="tabOrgs" style="margin-top:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span class="label-text" style="margin:0;">Organizations List</span>
+                    <span id="filteredOrgsCount" style="font-size:11px;font-weight:700;color:#8b5cf6;">Loading…</span>
+                </div>
+                <div id="csoList" style="display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding-right:4px;">
+                    <div style="text-align:center;color:#6b7280;padding:24px 0;font-size:13px;">Initializing…</div>
+                </div>
+            </div>
+
+            <!-- Tab: Analytics -->
+            <div id="tabAnalytics" class="hidden" style="margin-top:10px;">
+                <div class="chart-box">
+                    <div class="label-text" style="text-align:center;margin-bottom:10px;">CSO Distribution by State</div>
+                    <div style="position:relative;height:240px;">
+                        <canvas id="stateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end sidebar-scroll -->
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+        <span style="font-size:9px;color:#4a4c50;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">Developed by WASSAN Tech Team · Data Roots</span>
+    </div>
+</div>
+
+<!-- ========== MOBILE MENU BUTTON ========== -->
+<button id="mobileMenuBtn">
+    <svg style="width:22px;height:22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+</button>
+
+<!-- ========== MAP ========== -->
+<div id="map"></div>
+
+<!-- ========== BASEMAP SWITCHER ========== -->
+<div id="basemapSwitcher" class="basemap-box">
+    <span class="basemap-label">Map Style</span>
+    <select id="basemapSelect" onchange="setBasemap(this.value)">
+        <option value="satellite" selected>Satellite</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light / White</option>
+        <option value="osm">Roads</option>
+    </select>
+</div>
+
+<!-- ========== DOWNLOAD BUTTON ========== -->
+<button id="downloadMapBtn" onclick="downloadMapImage()">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+    </svg>
+    Save Map
+</button>
+
+<!-- ========== STATS BOX (bottom-left) ========== -->
+<div id="statsBox" class="glass-card">
+    <div class="stat-item">
+        <div class="stat-icon" style="background:rgba(124,58,237,0.18);">
+            <svg style="width:14px;height:14px;color:#a78bfa;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+            </svg>
+        </div>
+        <div class="stat-text">
+            <div class="stat-value" id="statStates">–</div>
+            <div class="stat-label">States</div>
+        </div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-icon" style="background:rgba(16,185,129,0.15);">
+            <svg style="width:14px;height:14px;color:#34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+        </div>
+        <div class="stat-text">
+            <div class="stat-value" id="statDistricts">–</div>
+            <div class="stat-label">Districts</div>
+        </div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-icon" style="background:rgba(245,158,11,0.15);">
+            <svg style="width:14px;height:14px;color:#fbbf24;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+        </div>
+        <div class="stat-text">
+            <div class="stat-value" id="statProjects">–</div>
+            <div class="stat-label">CSO Engagements</div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== LEGEND (bottom-right) ========== -->
+<div id="mapLegend" class="glass-card">
+    <div style="font-size:9px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,0.07);">CSO Concentration</div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:#6d28d9;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">7+ CSOs (High)</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:#7c3aed;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">5–6 CSOs</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:#8b5cf6;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">3–4 CSOs</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:#a78bfa;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">2 CSOs</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:#c4b5fd;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">1 CSO</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;"></div><span style="font-size:10px;color:#6b7280;font-weight:500;">No CSOs</span></div>
+        <div style="margin-top:4px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.07);">
+            <div style="font-size:9px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">CSO Dots</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><div style="width:8px;height:8px;border-radius:50%;background:#f59e0b;border:1.5px solid #fff;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">1st CSO</span></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><div style="width:8px;height:8px;border-radius:50%;background:#10b981;border:1.5px solid #fff;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">2nd CSO</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:50%;background:#3b82f6;border:1.5px solid #fff;flex-shrink:0;"></div><span style="font-size:10px;color:#d1d5db;font-weight:500;">3rd+ CSOs</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// ==========================================
+// GLOBALS
+// ==========================================
+let rawCsoData = [];
+let cleanCsoData = [];
+let stateGeoJSON = null;
+let districtGeoJSON = null;
+
+let map = null;
+let activeBasemap = 'satellite';
+let basemapLayers = {};
+
+let stateBoundaryLayer = null;
+let districtBoundaryLayer = null;
+let csoMarkerGroup = null;
+let selectedStateVal = "";
+
+let activeDistrictLayer = null;
+let stateLookup = {};
+let districtLookup = {};
+
+let stateChartInstance = null;
+
+// Multi-color palette for CSO dots
+const DOT_COLORS = [
+    '#f59e0b', // amber
+    '#10b981', // emerald
+    '#3b82f6', // blue
+    '#f43f5e', // rose
+    '#06b6d4', // cyan
+    '#84cc16', // lime
+    '#ec4899', // pink
+    '#a855f7', // violet
+    '#fb923c', // orange
+    '#14b8a6', // teal
+];
+
+function getDotColor(index) {
+    return DOT_COLORS[index % DOT_COLORS.length];
+}
+
+// ==========================================
+// MAP PADDING HELPER FOR SIDEBAR BIAS
+// ==========================================
+function getMapPadding(basePadding = 20) {
+    const sidebarEl = document.getElementById('sidebar');
+    const isCollapsed = sidebarEl && sidebarEl.classList.contains('collapsed');
+    if (window.innerWidth > 768 && !isCollapsed) {
+        return {
+            paddingTopLeft: [380 + basePadding, basePadding],
+            paddingBottomRight: [basePadding, basePadding]
+        };
+    } else {
+        return {
+            padding: [basePadding, basePadding]
+        };
+    }
+}
+
+// ==========================================
+// DENSITY COLOR
+// ==========================================
+function getDensityColor(count) {
+    if (count >= 7) return '#6d28d9';
+    if (count >= 5) return '#7c3aed';
+    if (count >= 3) return '#8b5cf6';
+    if (count >= 2) return '#a78bfa';
+    if (count >= 1) return '#c4b5fd';
+    return 'rgba(30, 41, 59, 0.1)';
+}
+
+// ==========================================
+// NAME CLEANING
+// ==========================================
+function cleanStateName(name) {
+    if (!name) return "";
+    let s = name.trim().toUpperCase();
+    if (s === "CHHATTISGARH") return "CHHATTISHGARH";
+    if (s === "TELANGANA") return "TELENGANA";
+    if (s === "TAMIL NADU") return "TAMILNADU";
+    return s;
+}
+function cleanShapefileDist(name) {
+    if (!name) return "";
+    let d = name.trim().toUpperCase();
+    if (d === "BENGALURU URBAN") return "BANGALORE";
+    if (d === "KANGAR") return "KANGRA";
+    return d;
+}
+
+// ==========================================
+// DEDUPLICATE CSO DATA
+// Ensures same Org+State+District never counts twice
+// ==========================================
+function deduplicateCsoData(data) {
+    const seen = new Set();
+    return data.filter(item => {
+        const org   = (item.Organization || '').trim().toUpperCase();
+        const state = cleanStateName(item.State).toUpperCase();
+        const dist  = cleanShapefileDist(item.Shapefile_District).toUpperCase();
+        const key   = `${org}|${state}|${dist}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
+// ==========================================
+// LIGHT TILE URL FOR EXPORT
+// Converts any active basemap tile URL → Carto Light tile
+// so the exported PNG always has a clean white background
+// ==========================================
+function getLightTileUrl(url) {
+    let z, x, y;
+    if (url.includes('arcgisonline.com')) {
+        // ArcGIS format: .../tile/{z}/{y}/{x}
+        const m = url.match(/\/tile\/(\d+)\/(\d+)\/(\d+)/);
+        if (m) { z = m[1]; y = m[2]; x = m[3]; }
+    } else if (url.includes('basemaps.cartocdn.com')) {
+        // Carto format: .../{style}/{z}/{x}/{y}.png
+        const m = url.match(/\/(?:dark|light)_all\/(\d+)\/(\d+)\/(\d+)/);
+        if (m) { z = m[1]; x = m[2]; y = m[3]; }
+    } else {
+        // OSM format: .../{z}/{x}/{y}.png
+        const parts = url.split('?')[0].split('/');
+        if (parts.length >= 3) {
+            const ly = parts[parts.length - 1].split('.')[0];
+            const lx = parts[parts.length - 2];
+            const lz = parts[parts.length - 3];
+            if (!isNaN(lz) && !isNaN(lx) && !isNaN(ly)) { z = lz; x = lx; y = ly; }
+        }
+    }
+    if (z !== undefined && x !== undefined && y !== undefined) {
+        const sub = ['a', 'b', 'c', 'd'][Math.abs(parseInt(x) + parseInt(y)) % 4];
+        return `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`;
+    }
+    return url;
+}
+
+// ==========================================
+// TABS
+// ==========================================
+const tabOrgsBtn = document.getElementById('tabOrgsBtn');
+const tabAnalyticsBtn = document.getElementById('tabAnalyticsBtn');
+const tabOrgs = document.getElementById('tabOrgs');
+const tabAnalytics = document.getElementById('tabAnalytics');
+
+tabOrgsBtn.addEventListener('click', () => {
+    tabOrgsBtn.classList.add('active');
+    tabAnalyticsBtn.classList.remove('active');
+    tabOrgs.classList.remove('hidden');
+    tabAnalytics.classList.add('hidden');
+});
+tabAnalyticsBtn.addEventListener('click', () => {
+    tabAnalyticsBtn.classList.add('active');
+    tabOrgsBtn.classList.remove('active');
+    tabAnalytics.classList.remove('hidden');
+    tabOrgs.classList.add('hidden');
+    if (stateChartInstance) stateChartInstance.resize();
+});
+
+// ==========================================
+// MOBILE SIDEBAR
+// ==========================================
+const sidebar = document.getElementById('sidebar');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+sidebar.addEventListener('click', (e) => {
+    if (window.innerWidth < 768 && e.target === sidebar) sidebar.classList.remove('open');
+});
+
+// ==========================================
+// DESKTOP SIDEBAR TOGGLE
+// ==========================================
+const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+if (toggleSidebarBtn) {
+    toggleSidebarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('collapsed');
+        
+        // Re-fit state boundaries to map view if a state is currently filtered
+        if (selectedStateVal) {
+            zoomToSelectedState(selectedStateVal);
+        } else {
+            // Trigger size recalculation to adjust map elements correctly
+            map.invalidateSize();
+        }
+    });
+}
+
+// ==========================================
+// BASEMAP SWITCHER
+// ==========================================
+function setBasemap(style) {
+    Object.values(basemapLayers).forEach(layer => {
+        if (map.hasLayer(layer)) map.removeLayer(layer);
+    });
+    if (basemapLayers[style]) {
+        basemapLayers[style].addTo(map);
+        activeBasemap = style;
+    }
+    const selectEl = document.getElementById('basemapSelect');
+    if (selectEl && selectEl.value !== style) {
+        selectEl.value = style;
+    }
+}
+
+// ==========================================
+// DOWNLOAD MAP IMAGE
+// Composites all visible tile <img> elements from the map onto a fresh canvas,
+// then draws the SVG overlay (district/state polygons & markers) on top.
+// This works without needing CORS on the tile server.
+// ==========================================
+async function downloadMapImage() {
+    const btn = document.getElementById('downloadMapBtn');
+    const origHTML = btn.innerHTML;
+    btn.innerHTML = `<svg style="width:14px;height:14px;animation:spin 0.8s linear infinite;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> Capturing…`;
+    btn.disabled = true;
+
+    try {
+        // --- Static pre-rendered map download ---
+        const staticMaps = {
+            "": "India_CSO_Map.png",
+            "ANDHRA PRADESH": "ANDHRA PRADESH_CSO_Map.png",
+            "BIHAR": "BIHAR_CSO_Map.png",
+            "GUJARAT": "GUJARAT_CSO_Map.png",
+            "HIMACHAL PRADESH": "HIMACHAL PRADESH_CSO_Map.png",
+            "JHARKHAND": "JHARKHAND_CSO_Map.png",
+            "KARNATAKA": "KARNATAKA_CSO_Map.png",
+            "MADHYA PRADESH": "MADHYA PRADESH_CSO_Map.png",
+            "MAHARASHTRA": "MAHARASHTRA_CSO_Map.png",
+            "ODISHA": "ODISHA_CSO_Map.png",
+            "RAJASTHAN": "RAJASTHAN_CSO_Map.png",
+            "UTTAR PRADESH": "UTTAR PRADESH_CSO_Map.png",
+            "WEST BENGAL": "WEST BENGAL_CSO_Map.png"
+        };
+
+        const stateKey = (selectedStateVal || "").toUpperCase().trim();
+        const fileName = staticMaps[stateKey];
+
+        if (fileName) {
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = `Maps/${fileName}`;
+            link.click();
+            
+            // Re-enable button after a tiny delay
+            setTimeout(() => {
+                btn.innerHTML = origHTML;
+                btn.disabled = false;
+            }, 500);
+            return;
+        }
+
+        const mapEl = document.getElementById('map');
+        const W = mapEl.offsetWidth;
+        const H = mapEl.offsetHeight;
+        const DPR = window.devicePixelRatio || 1;
+        const CW = W * DPR;
+        const CH = H * DPR;
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = CW;
+        outCanvas.height = CH;
+        const ctx = outCanvas.getContext('2d');
+
+        // ── Step 1: Draw all tile <img> elements ──────────────────────────────
+        const tileImgs = mapEl.querySelectorAll('.leaflet-tile-pane img.leaflet-tile');
+        const imgLoadPromises = [];
+
+        tileImgs.forEach(img => {
+            const rect = img.getBoundingClientRect();
+            const mapRect = mapEl.getBoundingClientRect();
+            const x = (rect.left - mapRect.left) * DPR;
+            const y = (rect.top  - mapRect.top)  * DPR;
+            const tw = rect.width  * DPR;
+            const th = rect.height * DPR;
+
+            // Always load via Carto Light URL for a white-background export
+            const lightSrc = getLightTileUrl(img.src);
+            const p = new Promise(resolve => {
+                const tmp = new Image();
+                tmp.crossOrigin = 'anonymous';
+                tmp.onload  = () => { try { ctx.drawImage(tmp, x, y, tw, th); } catch(e) {} resolve(); };
+                tmp.onerror = () => resolve();
+                tmp.src = lightSrc;
+            });
+            imgLoadPromises.push(p);
+        });
+
+        // White background behind tiles (shows where tiles are missing / transparent)
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, CW, CH);
+        ctx.globalCompositeOperation = 'source-over';
+
+        await Promise.all(imgLoadPromises);
+
+        // ── Step 2: Draw SVG overlay (Leaflet vector/polygon layer) ──────────
+        const svgEls = mapEl.querySelectorAll('.leaflet-overlay-pane svg, .leaflet-marker-pane svg');
+        const svgPromises = [];
+        svgEls.forEach(svgEl => {
+            const rect = svgEl.getBoundingClientRect();
+            const mapRect = mapEl.getBoundingClientRect();
+            const x = (rect.left - mapRect.left) * DPR;
+            const y = (rect.top  - mapRect.top)  * DPR;
+            const tw = rect.width  * DPR;
+            const th = rect.height * DPR;
+            const svgData = new XMLSerializer().serializeToString(svgEl);
+            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            const p = new Promise(resolve => {
+                const img = new Image();
+                img.onload  = () => { ctx.drawImage(img, x, y, tw, th); URL.revokeObjectURL(url); resolve(); };
+                img.onerror = () => { URL.revokeObjectURL(url); resolve(); };
+                img.src = url;
+            });
+            svgPromises.push(p);
+        });
+        await Promise.all(svgPromises);
+
+        // ── Step 3: Draw circle marker canvases (dots) ────────────────────────
+        const markerCanvases = mapEl.querySelectorAll('.leaflet-marker-pane canvas');
+        markerCanvases.forEach(mc => {
+            const rect = mc.getBoundingClientRect();
+            const mapRect = mapEl.getBoundingClientRect();
+            ctx.drawImage(mc, (rect.left - mapRect.left)*DPR, (rect.top - mapRect.top)*DPR, rect.width*DPR, rect.height*DPR);
+        });
+
+        // ── Step 4: Title & watermark overlay ────────────────────────────────
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+        const title = selectedStateVal
+            ? `RRA Network – CSO Partner Districts (${document.getElementById('stateSelect').selectedOptions[0].text})`
+            : 'RRA Network – CSO Partner Districts (India)';
+
+        // ── Title Box (top-left) ─────────────────────────────────────────────
+        const boxW = 460 * DPR;
+        const boxH = 78 * DPR;
+        ctx.shadowColor = 'rgba(0,0,0,0.10)';
+        ctx.shadowBlur  = 8 * DPR;
+        ctx.fillStyle   = 'rgba(255,255,255,0.95)';
+        ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+        ctx.lineWidth   = 1 * DPR;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(16 * DPR, 16 * DPR, boxW, boxH, 8 * DPR);
+        else               ctx.rect(16 * DPR, 16 * DPR, boxW, boxH);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle  = '#1f2937';
+        ctx.font       = `bold ${15 * DPR}px Inter, sans-serif`;
+        ctx.textAlign  = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(title, 30 * DPR, 48 * DPR);
+
+        ctx.fillStyle = '#6b7280';
+        ctx.font      = `${9 * DPR}px Inter, sans-serif`;
+        ctx.fillText(`RRA Network · JIVA Initiative   |   Generated on ${dateStr}`, 30 * DPR, 72 * DPR);
+
+        // ── North Arrow (inside title box, right side) ───────────────────────
+        const arrowX    = (16 + 420) * DPR;
+        const arrowY    = (16 + 42)  * DPR;
+        const arrowSize = 16 * DPR;
+        ctx.save();
+        ctx.translate(arrowX, arrowY);
+        // 'N' label
+        ctx.fillStyle    = '#1f2937';
+        ctx.font         = `bold ${10 * DPR}px Inter, sans-serif`;
+        ctx.textAlign    = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('N', 0, -arrowSize - 2 * DPR);
+        // Left half (dark)
+        ctx.fillStyle = '#1f2937';
+        ctx.beginPath();
+        ctx.moveTo(0, -arrowSize);
+        ctx.lineTo(-arrowSize / 3, arrowSize / 4);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        // Right half (light)
+        ctx.fillStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.moveTo(0, -arrowSize);
+        ctx.lineTo(arrowSize / 3, arrowSize / 4);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // ── Legend Box (bottom-right) ────────────────────────────────────────
+        const legW = 185 * DPR;
+        const legH = 222 * DPR;
+        const legX = CW - legW - 16 * DPR;
+        const legY = CH - legH - 16 * DPR;
+        ctx.shadowColor = 'rgba(0,0,0,0.10)';
+        ctx.shadowBlur  = 8 * DPR;
+        ctx.fillStyle   = 'rgba(255,255,255,0.95)';
+        ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+        ctx.lineWidth   = 1 * DPR;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(legX, legY, legW, legH, 8 * DPR);
+        else               ctx.rect(legX, legY, legW, legH);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle    = '#374151';
+        ctx.font         = `bold ${9 * DPR}px Inter, sans-serif`;
+        ctx.textAlign    = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('CSO CONCENTRATION', legX + 14 * DPR, legY + 22 * DPR);
+
+        const concColors = [
+            { label: '7+ CSOs (High)', color: '#6d28d9' },
+            { label: '5–6 CSOs',       color: '#7c3aed' },
+            { label: '3–4 CSOs',       color: '#8b5cf6' },
+            { label: '2 CSOs',         color: '#a78bfa' },
+            { label: '1 CSO',          color: '#c4b5fd' },
+            { label: 'No CSOs',        color: '#f3f4f6', border: 'rgba(0,0,0,0.15)' },
+        ];
+        concColors.forEach((item, idx) => {
+            const iy = legY + 36 * DPR + idx * 16 * DPR;
+            ctx.fillStyle = item.color;
+            ctx.strokeStyle = item.border || 'transparent';
+            ctx.lineWidth   = 0.5 * DPR;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(legX + 14 * DPR, iy - 9 * DPR, 12 * DPR, 12 * DPR, 2 * DPR);
+            else               ctx.rect(legX + 14 * DPR, iy - 9 * DPR, 12 * DPR, 12 * DPR);
+            ctx.fill();
+            if (item.border) ctx.stroke();
+            ctx.fillStyle    = '#374151';
+            ctx.font         = `${9 * DPR}px Inter, sans-serif`;
+            ctx.fillText(item.label, legX + 34 * DPR, iy);
+        });
+
+        ctx.fillStyle = '#6b7280';
+        ctx.font      = `bold ${8 * DPR}px Inter, sans-serif`;
+        const dotSecY = legY + 140 * DPR;
+        ctx.fillText('CSO DOTS', legX + 14 * DPR, dotSecY);
+
+        const dotColors = [
+            { label: '1st CSO',    color: '#f59e0b' },
+            { label: '2nd CSO',    color: '#10b981' },
+            { label: '3rd+ CSOs', color: '#3b82f6' },
+        ];
+        dotColors.forEach((item, idx) => {
+            const iy = dotSecY + 14 * DPR + idx * 15 * DPR;
+            ctx.fillStyle   = item.color;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth   = 1 * DPR;
+            ctx.beginPath();
+            ctx.arc(legX + 20 * DPR, iy - 3 * DPR, 4 * DPR, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#374151';
+            ctx.font      = `${9 * DPR}px Inter, sans-serif`;
+            ctx.fillText(item.label, legX + 34 * DPR, iy);
+        });
+
+        // ── Footer watermark ─────────────────────────────────────────────────
+        ctx.fillStyle    = 'rgba(55,65,81,0.35)';
+        ctx.font         = `${8 * DPR}px Inter, sans-serif`;
+        ctx.textAlign    = 'right';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('RRA Network · JIVA Initiative', CW - 16 * DPR, CH - 10 * DPR);
+
+        // ── Step 5: Trigger download ──────────────────────────────────────────
+        const link = document.createElement('a');
+        const suffix = selectedStateVal ? selectedStateVal.toLowerCase().replace(/ /g,'_') : 'india';
+        link.download = `rra_cso_map_${suffix}_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.png`;
+        link.href = outCanvas.toDataURL('image/png');
+        link.click();
+
+    } catch(err) {
+        console.error('Map capture failed:', err);
+        alert('Map capture failed: ' + err.message);
+    }
+
+    btn.innerHTML = origHTML;
+    btn.disabled = false;
+}
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Init Map – no starting center/zoom; we'll fitBounds after GeoJSON loads
+    map = L.map('map', {
+        zoomControl: false,
+        attributionControl: false
+    });
+    // Set initial view to match the screenshot scale
+    map.setView([22.5, 82.5], 8);
+
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+    // Basemaps
+    basemapLayers.dark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 });
+    basemapLayers.satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, crossOrigin: '' });
+    basemapLayers.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, crossOrigin: '' });
+    basemapLayers.light = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, crossOrigin: '' });
+    basemapLayers.satellite.addTo(map);
+
+    csoMarkerGroup = L.layerGroup().addTo(map);
+
+    const progress = document.getElementById('progressFill');
+
+    Promise.all([
+        fetch('cso_data.json').then(r => { progress.style.width = '30%'; return r.json(); }),
+        fetch('state_boundaries_simplified.geojson').then(r => { progress.style.width = '60%'; return r.json(); }),
+        fetch('districts_boundaries_simplified.geojson').then(r => { progress.style.width = '90%'; return r.json(); })
+    ]).then(([csoData, statesGeojson, districtsGeojson]) => {
+        progress.style.width = '100%';
+
+        rawCsoData = deduplicateCsoData(csoData);
+        stateGeoJSON = statesGeojson;
+        districtGeoJSON = districtsGeojson;
+
+        processCsoData();
+        initializeDropdowns();
+        updateStatsSummary(rawCsoData);
+        renderOrgList(rawCsoData);
+        renderStateChart(rawCsoData);
+        renderMapLayers();
+
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 400);
+
+    }).catch(err => {
+        console.error("Error loading resources:", err);
+        alert("Failed to load map data. Please run this from a local web server (e.g. python -m http.server).");
+    });
+});
+
+// ==========================================
+// DATA PROCESSING
+// ==========================================
+function processCsoData() {
+    districtLookup = {};
+    rawCsoData.forEach(item => {
+        const stateKey = cleanStateName(item.State).toUpperCase();
+        const distKey = cleanShapefileDist(item.Shapefile_District).toUpperCase();
+        const key = `${stateKey}|${distKey}`;
+        if (!districtLookup[key]) districtLookup[key] = [];
+        districtLookup[key].push(item);
+    });
+}
+
+// ==========================================
+// DROPDOWNS
+// ==========================================
+function initializeDropdowns() {
+    const stateSelect = document.getElementById('stateSelect');
+    const activeStates = [...new Set(rawCsoData.map(item => item.State))].sort();
+    activeStates.forEach(state => {
+        const opt = document.createElement('option');
+        opt.value = cleanStateName(state);
+        opt.innerText = state;
+        stateSelect.appendChild(opt);
+    });
+    stateSelect.addEventListener('change', () => {
+        applyFilters();
+        zoomToSelectedState(stateSelect.value);
+    });
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+}
+
+// ==========================================
+// STATS
+// ==========================================
+function animateCounter(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let current = 0;
+    const duration = 700;
+    const stepTime = Math.max(Math.floor(duration / Math.max(target, 1)), 12);
+    const increment = Math.ceil(target / (duration / stepTime));
+    clearInterval(el._timer);
+    el._timer = setInterval(() => {
+        current += increment;
+        if (current >= target) { el.innerText = target.toLocaleString(); clearInterval(el._timer); }
+        else { el.innerText = current.toLocaleString(); }
+    }, stepTime);
+}
+
+function updateStatsSummary(filteredOrgs) {
+    const totalProjects = filteredOrgs.length;
+    const uniqueDistricts = [...new Set(filteredOrgs.map(item => `${cleanStateName(item.State)}|${cleanShapefileDist(item.Shapefile_District)}`))].length;
+    const uniqueStates = [...new Set(filteredOrgs.map(item => cleanStateName(item.State)))].length;
+
+    animateCounter('statProjects', totalProjects);
+    animateCounter('statDistricts', uniqueDistricts);
+    animateCounter('statStates', uniqueStates);
+    document.getElementById('filteredOrgsCount').innerText = `${totalProjects} matched`;
+}
+
+// ==========================================
+// ORG LIST
+// ==========================================
+function renderOrgList(orgList) {
+    const container = document.getElementById('csoList');
+    container.innerHTML = '';
+    if (orgList.length === 0) {
+        container.innerHTML = `<div style="text-align:center;color:#6b7280;padding:24px 0;font-size:13px;">No organizations match your query.</div>`;
+        return;
+    }
+    orgList.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'org-item';
+        div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div style="font-size:12px;font-weight:700;color:#fff;line-height:1.3;">${item.Organization}</div>
+                <span class="pill" style="background:rgba(255,255,255,0.06);color:#9ca3af;flex-shrink:0;">${item.State}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:4px;">
+                <svg style="width:11px;height:11px;color:#6b7280;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span style="font-size:11px;color:#9ca3af;">${item.District} District</span>
+            </div>
+        `;
+        div.addEventListener('click', () => {
+            const stateKey = cleanStateName(item.State).toUpperCase();
+            const distKey = cleanShapefileDist(item.Shapefile_District).toUpperCase();
+            findAndHighlightDistrict(stateKey, distKey);
+            if (window.innerWidth < 768) sidebar.classList.remove('open');
+        });
+        container.appendChild(div);
+    });
+}
+
+// ==========================================
+// MAP LAYERS
+// ==========================================
+function getDistrictStyle(feature) {
+    const stateName = cleanStateName(feature.properties.State_Name).toUpperCase();
+    const distName = cleanShapefileDist(feature.properties.Dist_Name).toUpperCase();
+    const key = `${stateName}|${distName}`;
+    const orgCount = (districtLookup[key] || []).length;
+
+    if (selectedStateVal) {
+        if (stateName === selectedStateVal && orgCount > 0) {
+            return {
+                fillColor: getDensityColor(orgCount),
+                fillOpacity: 0.65,
+                color: '#000000',
+                weight: 1.5,
+                opacity: 1
+            };
+        } else {
+            return { fillOpacity: 0, opacity: 0, weight: 0, stroke: false };
+        }
+    }
+
+    return {
+        fillColor: getDensityColor(orgCount),
+        fillOpacity: orgCount > 0 ? 0.6 : 0,
+        color: '#000000',
+        weight: orgCount > 0 ? 1.2 : 0.4,
+        opacity: orgCount > 0 ? 0.9 : 0.2
+    };
+}
+
+function renderMapLayers() {
+    // 1. State boundaries
+    stateBoundaryLayer = L.geoJSON(stateGeoJSON, {
+        style: function(feature) {
+            const stateName = cleanStateName(feature.properties.Name).toUpperCase();
+            const isActive = !selectedStateVal || stateName === selectedStateVal;
+            return {
+                color: '#000000',
+                weight: isActive ? 2.5 : 0,
+                opacity: isActive ? 1 : 0,
+                fill: false
+            };
+        },
+        onEachFeature: function(feature, layer) {
+            const key = cleanStateName(feature.properties.Name).toUpperCase();
+            stateLookup[key] = layer;
+        }
+    }).addTo(map);
+
+    // 2. District boundaries
+    districtBoundaryLayer = L.geoJSON(districtGeoJSON, {
+        style: function(feature) { return getDistrictStyle(feature); },
+        onEachFeature: function(feature, layer) {
+            const stateName = cleanStateName(feature.properties.State_Name).toUpperCase();
+            const distName = cleanShapefileDist(feature.properties.Dist_Name).toUpperCase();
+            const key = `${stateName}|${distName}`;
+            const orgList = districtLookup[key] || [];
+
+            if (orgList.length > 0) {
+                bindDistrictTooltip(layer, feature, orgList);
+            }
+
+            layer.on({
+                mouseover: function(e) {
+                    const sn = cleanStateName(e.target.feature.properties.State_Name).toUpperCase();
+                    const dn = cleanShapefileDist(e.target.feature.properties.Dist_Name).toUpperCase();
+                    const k = `${sn}|${dn}`;
+                    const cnt = (districtLookup[k] || []).length;
+                    if (selectedStateVal && (sn !== selectedStateVal || cnt === 0)) return;
+                    if (layer !== activeDistrictLayer) {
+                        layer.setStyle({ color: '#ffffff', weight: 2, fillOpacity: Math.min((layer.options.fillOpacity || 0.6) + 0.15, 0.9) });
+                    }
+                },
+                mouseout: function(e) {
+                    const sn = cleanStateName(e.target.feature.properties.State_Name).toUpperCase();
+                    const dn = cleanShapefileDist(e.target.feature.properties.Dist_Name).toUpperCase();
+                    const k = `${sn}|${dn}`;
+                    const cnt = (districtLookup[k] || []).length;
+                    if (selectedStateVal && (sn !== selectedStateVal || cnt === 0)) return;
+                    if (layer !== activeDistrictLayer) districtBoundaryLayer.resetStyle(layer);
+                },
+                click: function(e) {
+                    const sn = cleanStateName(e.target.feature.properties.State_Name).toUpperCase();
+                    const dn = cleanShapefileDist(e.target.feature.properties.Dist_Name).toUpperCase();
+                    const k = `${sn}|${dn}`;
+                    const cnt = (districtLookup[k] || []).length;
+                    if (selectedStateVal && (sn !== selectedStateVal || cnt === 0)) return;
+                    selectDistrict(feature, layer, e.latlng);
+                    L.DomEvent.stopPropagation(e);
+                }
+            });
+        }
+    }).addTo(map);
+
+    // Fit to India bounds matching the screenshot view
+    // South: ~7°, North: ~37°, West: ~66°, East: ~98°
+    map.fitBounds([[7.0, 66.0], [37.5, 98.0]], getMapPadding(10));
+}
+
+function bindDistrictTooltip(layer, feature, orgList) {
+    const content = `
+        <div style="display:flex;flex-direction:column;gap:3px;">
+            <span style="font-weight:800;color:#fff;font-size:12px;">${feature.properties.Dist_Name}</span>
+            <span style="font-size:9px;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">${feature.properties.State_Name}</span>
+            <span style="border-top:1px solid rgba(255,255,255,0.1);margin-top:4px;padding-top:4px;font-size:10px;color:#d1d5db;">CSOs Active: <strong style="color:#fff;">${orgList.length}</strong></span>
+        </div>
+    `;
+    layer.bindTooltip(content, { className: 'cso-tooltip', direction: 'top', sticky: true });
+}
+
+// ==========================================
+// FILTERS
+// ==========================================
+function applyFilters() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    const selectedState = document.getElementById('stateSelect').value.toUpperCase();
+    selectedStateVal = selectedState;
+
+    cleanCsoData = rawCsoData.filter(item => {
+        const matchesSearch = !searchTerm ||
+            item.Organization.toLowerCase().includes(searchTerm) ||
+            item.District.toLowerCase().includes(searchTerm) ||
+            item.State.toLowerCase().includes(searchTerm);
+        const matchesState = !selectedState || cleanStateName(item.State).toUpperCase() === selectedState;
+        return matchesSearch && matchesState;
+    });
+
+    updateStatsSummary(cleanCsoData);
+    renderOrgList(cleanCsoData);
+
+    // Redraw state boundary layer
+    if (stateBoundaryLayer) {
+        stateBoundaryLayer.eachLayer(layer => {
+            const sn = cleanStateName(layer.feature.properties.Name).toUpperCase();
+            const isActive = !selectedStateVal || sn === selectedStateVal;
+            layer.setStyle({ color: '#000000', weight: isActive ? 2.5 : 0, opacity: isActive ? 1 : 0, fill: false });
+        });
+    }
+
+    // Redraw district layer
+    if (districtBoundaryLayer) {
+        districtBoundaryLayer.eachLayer(layer => {
+            districtBoundaryLayer.resetStyle(layer);
+            const sn = cleanStateName(layer.feature.properties.State_Name).toUpperCase();
+            const dn = cleanShapefileDist(layer.feature.properties.Dist_Name).toUpperCase();
+            const k = `${sn}|${dn}`;
+            const orgList = districtLookup[k] || [];
+            const totalOrgs = orgList.length;
+
+            const isVisible = !selectedStateVal || (sn === selectedStateVal && totalOrgs > 0);
+
+            if (isVisible) {
+                bindDistrictTooltip(layer, layer.feature, orgList);
+            } else {
+                layer.unbindTooltip();
+            }
+
+            if (searchTerm && isVisible) {
+                const matchingOrgs = cleanCsoData.filter(item =>
+                    cleanStateName(item.State).toUpperCase() === sn &&
+                    cleanShapefileDist(item.Shapefile_District).toUpperCase() === dn
+                );
+                if (matchingOrgs.length > 0) {
+                    layer.setStyle({ fillColor: getDensityColor(matchingOrgs.length), fillOpacity: 0.78, color: '#60a5fa', weight: 1.8, opacity: 1 });
+                } else {
+                    layer.setStyle({ fillOpacity: 0.04, opacity: 0.1, weight: 0.2 });
+                    layer.unbindTooltip();
+                }
+            }
+        });
+    }
+}
+
+// ==========================================
+// DISTRICT SELECTION
+// ==========================================
+function selectDistrict(feature, layer, clickLatLng) {
+    if (activeDistrictLayer) districtBoundaryLayer.resetStyle(activeDistrictLayer);
+    activeDistrictLayer = layer;
+    layer.setStyle({ color: '#f59e0b', weight: 3, fillOpacity: 0.85 });
+
+    const stateName = cleanStateName(feature.properties.State_Name).toUpperCase();
+    const distName = cleanShapefileDist(feature.properties.Dist_Name).toUpperCase();
+    const key = `${stateName}|${distName}`;
+    const orgList = districtLookup[key] || [];
+
+    // Popup
+    let popupContent = `
+        <div style="padding:8px;font-family:'Inter',sans-serif;min-width:220px;">
+            <div style="border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:8px;margin-bottom:8px;">
+                <div style="font-size:13px;font-weight:800;color:#fff;">${feature.properties.Dist_Name}</div>
+                <div style="font-size:10px;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">${feature.properties.State_Name}</div>
+            </div>
+            <div style="font-size:10px;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">CSO Organizations (${orgList.length})</div>
+            <ul style="display:flex;flex-direction:column;gap:4px;max-height:130px;overflow-y:auto;padding-right:2px;">
+    `;
+    if (orgList.length === 0) {
+        popupContent += `<li style="font-size:11px;color:#6b7280;font-style:italic;">No active CSOs recorded</li>`;
+    } else {
+        orgList.forEach(org => {
+            popupContent += `
+                <li style="font-size:10px;color:#f3f4f6;background:rgba(255,255,255,0.05);padding:5px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:6px;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:#8b5cf6;flex-shrink:0;"></span>
+                    <span style="line-height:1.3;">${org.Organization}</span>
+                </li>
+            `;
+        });
+    }
+    popupContent += `</ul></div>`;
+
+    L.popup({ className: 'cso-map-popup', offset: [0, -5] })
+        .setLatLng(clickLatLng || layer.getBounds().getCenter())
+        .setContent(popupContent)
+        .openOn(map);
+
+    // Sidebar selection card
+    document.getElementById('selectedDistrictName').innerText = feature.properties.Dist_Name;
+    document.getElementById('selectedDistrictState').innerText = feature.properties.State_Name;
+    document.getElementById('selectedDistrictCsoCount').innerText = orgList.length;
+
+    const ul = document.getElementById('selectedDistrictOrgs');
+    ul.innerHTML = '';
+    if (orgList.length === 0) {
+        ul.innerHTML = `<li style="font-size:11px;color:#6b7280;font-style:italic;padding:8px 0;">No active organizations recorded.</li>`;
+    } else {
+        orgList.forEach(org => {
+            const li = document.createElement('li');
+            li.style.cssText = 'font-size:11px;color:#f3f4f6;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:500;';
+            li.innerHTML = `<span>${org.Organization}</span><span style="font-size:8px;padding:2px 6px;background:rgba(255,255,255,0.06);color:#9ca3af;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;margin-left:6px;">Active</span>`;
+            ul.appendChild(li);
+        });
+    }
+
+    document.getElementById('selectionCard').classList.add('visible');
+}
+
+document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+    if (activeDistrictLayer) { districtBoundaryLayer.resetStyle(activeDistrictLayer); activeDistrictLayer = null; }
+    document.getElementById('selectionCard').classList.remove('visible');
+});
+
+function findAndHighlightDistrict(stateKey, distKey) {
+    districtBoundaryLayer.eachLayer(layer => {
+        const sn = cleanStateName(layer.feature.properties.State_Name).toUpperCase();
+        const dn = cleanShapefileDist(layer.feature.properties.Dist_Name).toUpperCase();
+        if (sn === stateKey && dn === distKey) {
+            selectDistrict(layer.feature, layer);
+        }
+    });
+}
+
+// ==========================================
+// STATE ZOOM
+// ==========================================
+function zoomToSelectedState(stateCleanVal) {
+    csoMarkerGroup.clearLayers();
+
+    if (!stateCleanVal) {
+        map.fitBounds([[7.0, 66.0], [37.5, 98.0]], getMapPadding(10));
+        return;
+    }
+
+    const stateLayer = stateLookup[stateCleanVal.toUpperCase()];
+    if (stateLayer) map.fitBounds(stateLayer.getBounds(), getMapPadding(50));
+
+    // Draw individual CSO dots for this state with multi-color
+    const stateOrgs = rawCsoData.filter(org => cleanStateName(org.State).toUpperCase() === stateCleanVal.toUpperCase());
+    const distGroups = {};
+    stateOrgs.forEach(org => {
+        const distKey = cleanShapefileDist(org.Shapefile_District).toUpperCase();
+        if (!distGroups[distKey]) distGroups[distKey] = [];
+        distGroups[distKey].push(org);
+    });
+
+    Object.keys(distGroups).forEach(distKey => {
+        let distLayer = null;
+        districtBoundaryLayer.eachLayer(layer => {
+            const dn = cleanShapefileDist(layer.feature.properties.Dist_Name).toUpperCase();
+            const sn = cleanStateName(layer.feature.properties.State_Name).toUpperCase();
+            if (dn === distKey && sn === stateCleanVal.toUpperCase()) distLayer = layer;
+        });
+
+        if (distLayer) {
+            const center = distLayer.getBounds().getCenter();
+            const orgsInDist = distGroups[distKey];
+            const numOrgs = orgsInDist.length;
+
+            orgsInDist.forEach((org, idx) => {
+                let lat = center.lat;
+                let lng = center.lng;
+
+                if (numOrgs > 1) {
+                    const angle = (idx * 2 * Math.PI) / numOrgs;
+                    const radius = 0.09;
+                    lat += radius * Math.sin(angle);
+                    lng += radius * Math.cos(angle);
+                }
+
+                const dotColor = getDotColor(idx);
+                const marker = L.circleMarker([lat, lng], {
+                    radius: 6,
+                    fillColor: dotColor,
+                    fillOpacity: 1.0,
+                    color: '#ffffff',
+                    weight: 1.5,
+                    interactive: true
+                });
+
+                marker.bindTooltip(org.Organization, {
+                    permanent: true,
+                    direction: 'right',
+                    className: 'cso-marker-label',
+                    offset: [8, 0]
+                });
+
+                const popContent = `
+                    <div style="padding:6px;font-family:'Inter',sans-serif;min-width:160px;">
+                        <div style="font-size:12px;font-weight:800;color:#fff;line-height:1.3;">${org.Organization}</div>
+                        <div style="font-size:10px;color:#9ca3af;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;">${org.District} District, ${org.State}</div>
+                    </div>
+                `;
+                marker.bindPopup(popContent, { className: 'cso-map-popup' });
+
+                marker.on('click', () => {
+                    findAndHighlightDistrict(cleanStateName(org.State).toUpperCase(), cleanShapefileDist(org.Shapefile_District).toUpperCase());
+                });
+
+                csoMarkerGroup.addLayer(marker);
+            });
+        }
+    });
+}
+
+// ==========================================
+// CHART
+// ==========================================
+function renderStateChart(orgList) {
+    const stateCounts = {};
+    orgList.forEach(item => {
+        stateCounts[item.State] = (stateCounts[item.State] || 0) + 1;
+    });
+
+    const sortedStates = Object.keys(stateCounts).sort((a, b) => stateCounts[b] - stateCounts[a]);
+    const ctx = document.getElementById('stateChart').getContext('2d');
+
+    if (stateChartInstance) stateChartInstance.destroy();
+
+    stateChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: sortedStates,
+            datasets: [{
+                label: 'Active CSOs',
+                data: sortedStates.map(s => stateCounts[s]),
+                backgroundColor: 'rgba(139,92,246,0.4)',
+                borderColor: '#8b5cf6',
+                borderWidth: 1.5,
+                borderRadius: 5,
+                hoverBackgroundColor: '#8b5cf6'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(15,23,42,0.95)',
+                    titleFont: { family: 'Inter', size: 12, weight: 'bold' },
+                    bodyFont: { family: 'Inter', size: 11 },
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1
+                }
+            },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9ca3af', font: { family: 'Inter', size: 10 } } },
+                y: { grid: { display: false }, ticks: { color: '#e5e7eb', font: { family: 'Inter', size: 10, weight: '500' } } }
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>
